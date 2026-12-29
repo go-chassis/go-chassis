@@ -27,8 +27,8 @@ const (
 type Route struct {
 	Method           string                 //Method is one of the following: GET,PUT,POST,DELETE. required
 	Path             string                 //Path contains a path pattern. required
-	ResourceFunc     func(ctx *Context)     //the func this API calls. you must set this field or ResourceFunc, if you set both, ResourceFunc will be used
-	ResourceFuncName string                 //the func this API calls. you must set this field or ResourceFunc
+	ResourceFunc     func(ctx *Context)     // Handler to call. Takes precedence over the method named by ResourceFuncName.
+	ResourceFuncName string                 // Operation name. If omitted, defaults to the name of ResourceFunc. If ResourceFunc is nil, this must name a schema method.
 	FuncDesc         string                 //tells what this route is all about. Optional.
 	Parameters       []*Parameters          //Parameters is a slice of request parameters for a single endpoint Optional.
 	Returns          []*Returns             //what kind of response this API returns. Optional.
